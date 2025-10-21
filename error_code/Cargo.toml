@@ -1,0 +1,12 @@
+[package]
+name = "error_code"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+[dependencies]
+error_code_derive = { workspace = true }
+[dev-dependencies]
+anyhow = { workspace = true }
+error_code = { workspace = true }
+http = { workspace = true }
+thiserror = { workspace = true }
