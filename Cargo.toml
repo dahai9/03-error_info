@@ -1,0 +1,10 @@
+[workspace]
+members = ["error_code", "error_code_derive"]
+resolver = "3"
+
+[workspace.dependencies]
+anyhow="1"
+error_code={path = "./error_code"}
+error_code_derive={path = "./error_code_derive"}
+thiserror="1"
+http="1"
