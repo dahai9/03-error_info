@@ -5,8 +5,20 @@ edition = "2024"
 license = "MIT"
 [dependencies]
 error_code_derive = { workspace = true }
+
 [dev-dependencies]
 anyhow = { workspace = true }
+tokio = { version = "1.48.0", features = [
+    "rt",
+    "rt-multi-thread",
+    "macros",
+    "fs",
+    "net",
+] }
+axum = { version = "0.8.6", features = ["http2", "query", "tracing"] }
 error_code = { workspace = true }
 http = { workspace = true }
 thiserror = { workspace = true }
+tracing = "0.1.41"
+tracing-subscriber = { version = "0.3.20", features = ["env-filter"] }
+backtrace = "0.3.76"

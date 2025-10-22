@@ -1,6 +1,9 @@
 pub use error_code_derive::ToErrorInfo;
-use std::{fmt::Display, str::FromStr};
-#[derive(Debug)]
+use std::{
+    fmt::{Debug, Display},
+    str::FromStr,
+};
+
 pub struct ErrorInfo<T> {
     pub app_code: T,
     pub code: &'static str,
@@ -29,4 +32,20 @@ where
 pub trait ToErrorInfo {
     type T: FromStr;
     fn to_error_info(&self) -> Result<ErrorInfo<Self::T>, <Self::T as FromStr>::Err>;
+}
+impl<T> Debug for ErrorInfo<T> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let server_msg = if self.server_msg.is_empty() {
+            self.client_msg.to_string()
+        } else {
+            self.server_msg.clone()
+        };
+
+        write!(f, "[{}] {}", self.code, server_msg)
+    }
+}
+impl<T> Display for ErrorInfo<T> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "[{}] {}", self.code, self.client_msg)
+    }
 }

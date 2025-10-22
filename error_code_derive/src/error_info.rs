@@ -1,6 +1,6 @@
 use darling::{
     FromDeriveInput, FromVariant,
-    ast::{Data, Fields},
+    ast::{Data, Fields, Style},
     util::{self},
 };
 use proc_macro2::TokenStream;
@@ -45,14 +45,28 @@ pub(crate) fn process_error_info(input: DeriveInput) -> TokenStream {
         .map(|e| {
             let EnumVariant {
                 ident,
-                fields: _,
+                fields,
                 code,
                 app_code,
                 client_msg,
             } = e;
             let code = format!("{}{}", prefix, code);
+            let variant_code = match fields.style {
+                Style::Struct => quote! {
+                    #name::ident{..}
+                },
+
+                Style::Unit => quote! {
+                    #name::#ident
+                },
+
+                Style::Tuple => quote! {
+                    #name::#ident(_)
+                },
+            };
+
             quote! {
-                #name::#ident(_) =>{
+                #variant_code =>{
                     ErrorInfo::try_new(
                         #app_code,
                         #code,
